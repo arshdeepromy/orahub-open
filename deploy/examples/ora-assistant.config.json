@@ -1,0 +1,10 @@
+{
+  "gateway_token": "<long random string; the same value goes in the help desk AI connection>",
+  "primary": {
+    "project_id": "<cloud project id>",
+    "region": "<region, e.g. us-central1>",
+    "model": "<model name>",
+    "service_account": { "client_email": "<service account email>", "private_key": "<PEM private key>" }
+  },
+  "backup": { "enabled": false, "model": "<backup model name>", "api_key": "<backup provider key>" }
+}

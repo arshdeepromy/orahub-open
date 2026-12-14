@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>OraHub</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#0E2F3A"/><stop offset="0.6" stop-color="#0A1F28"/><stop offset="1" stop-color="#06141B"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FE3CF" stop-opacity=".9"/><stop offset=".45" stop-color="#1A6E74" stop-opacity=".35"/><stop offset="1" stop-color="#F3C531" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="sweepT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD8C6" stop-opacity=".55"/><stop offset="1" stop-color="#2FD8C6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sweepG" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F7C928" stop-opacity=".9"/><stop offset="1" stop-color="#F7C928" stop-opacity="0"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2AD9C5"/><stop offset=".5" stop-color="#14A89D"/><stop offset="1" stop-color="#0B7C77"/></linearGradient>
+    <linearGradient id="spoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D5E61"/><stop offset="1" stop-color="#0A4A50"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset=".5" stop-color="#F5C11F"/><stop offset="1" stop-color="#D99A00"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dotG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFE98F"/><stop offset="1" stop-color="#E2A400"/></radialGradient>
+    <radialGradient id="dotT" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6FF0E0"/><stop offset="1" stop-color="#119C93"/></radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".55"/></filter>
+    <filter id="sh2" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#021014" flood-opacity=".6"/></filter>
+    <clipPath id="tile"><rect x="24" y="24" width="976" height="976" rx="220"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="24" y="24" width="976" height="976" fill="url(#bg)"/>
+    <path d="M24 300 C 220 150, 470 90, 700 24 L 24 24 Z" fill="url(#sweepT)" opacity=".7"/>
+    <path d="M24 360 C 240 190, 520 120, 760 24" fill="none" stroke="#3FE3CF" stroke-opacity=".25" stroke-width="6"/>
+    <path d="M330 1000 C 560 880, 820 820, 1000 700 L 1000 1000 Z" fill="url(#sweepG)" opacity=".85"/>
+    <path d="M260 1000 C 520 900, 800 800, 1000 640" fill="none" stroke="#F7C928" stroke-opacity=".35" stroke-width="5"/>
+  </g>
+  <!-- spokes -->
+  <g filter="url(#sh)" stroke-linecap="round">
+    <g stroke="url(#spoke)" stroke-width="36">
+      <path d="M512 512 L512 222"/><path d="M512 512 L763 367"/><path d="M512 512 L763 657"/>
+      <path d="M512 512 L512 802"/><path d="M512 512 L261 657"/><path d="M512 512 L261 367"/>
+    </g>
+    <g stroke="#8FF5E8" stroke-opacity=".28" stroke-width="6">
+      <path d="M512 512 L512 222"/><path d="M512 512 L763 367"/><path d="M512 512 L763 657"/>
+      <path d="M512 512 L512 802"/><path d="M512 512 L261 657"/><path d="M512 512 L261 367"/>
+    </g>
+  </g>
+  <!-- product nodes -->
+  <g filter="url(#sh2)">
+    <circle cx="512" cy="222" r="58" fill="url(#dotG)"/>
+    <circle cx="763" cy="367" r="50" fill="url(#dotT)"/>
+    <circle cx="763" cy="657" r="58" fill="url(#dotG)"/>
+    <circle cx="512" cy="802" r="50" fill="url(#dotT)"/>
+    <circle cx="261" cy="657" r="58" fill="url(#dotG)"/>
+    <circle cx="261" cy="367" r="50" fill="url(#dotT)"/>
+  </g>
+  <!-- hub -->
+  <g filter="url(#sh)">
+    <circle cx="512" cy="512" r="178" fill="#05474B"/>
+    <circle cx="512" cy="500" r="178" fill="url(#front)"/>
+    <circle cx="512" cy="500" r="178" fill="url(#sheen)"/>
+    <circle cx="512" cy="500" r="160" fill="none" stroke="url(#gold)" stroke-width="14"/>
+  </g>
+  <!-- support bubble -->
+  <g filter="url(#sh2)">
+    <path d="M422 430 Q422 404 448 404 L576 404 Q602 404 602 430 L602 530 Q602 556 576 556 L500 556 L452 598 L458 556 L448 556 Q422 556 422 530 Z" fill="url(#gold)"/>
+    <path d="M430 432 Q430 412 450 412 L574 412" fill="none" stroke="#FFF6D2" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <circle cx="468" cy="480" r="16" fill="#0B6E6C"/><circle cx="512" cy="480" r="16" fill="#0B6E6C"/><circle cx="556" cy="480" r="16" fill="#0B6E6C"/>
+  </g>
+  <rect x="28" y="28" width="968" height="968" rx="216" fill="none" stroke="url(#rim)" stroke-width="8"/>
+  <rect x="44" y="44" width="936" height="936" rx="202" fill="none" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="3"/>
+</svg>

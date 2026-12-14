@@ -1,0 +1,26 @@
+{
+  "name": "@orahub/connect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "orahub-connect": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/main.js",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@orahub/contracts": "*",
+    "@orahub/http": "*",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7",
+    "@orahub/crypto": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2"
+  },
+  "license": "AGPL-3.0-only"
+}

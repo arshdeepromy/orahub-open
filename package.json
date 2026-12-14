@@ -1,0 +1,28 @@
+{
+  "name": "orahub",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "packages/*",
+    "connect"
+  ],
+  "engines": {
+    "node": ">=26.14"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check": "tsc -b connect packages/http",
+    "build": "npm run build -w connect",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

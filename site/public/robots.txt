@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orahub.oraflows.co.nz/sitemap.xml

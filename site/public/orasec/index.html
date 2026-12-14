@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OraHub with OraSec · OraHub</title>
+<meta name="description" content="OraSec sends security alerts to OraHub as private incidents that a bot and your team investigate and close.">
+<link rel="canonical" href="https://orahub.oraflows.co.nz/orasec/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/site.css">
+<meta property="og:title" content="OraHub with OraSec"><meta property="og:description" content="OraSec sends security alerts to OraHub as private incidents that a bot and your team investigate and close.">
+<meta property="og:image" content="https://orahub.oraflows.co.nz/img/og.jpg"><meta property="og:url" content="https://orahub.oraflows.co.nz/orasec/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+</head><body class="doc">
+<header class="top"><a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><b>Ora<span>Hub</span></b></a>
+<nav><a href="/how-it-works/">How it works</a><a href="/orabots/">With OraBots</a><a href="/orasec/" class=on>With OraSec</a><a href="/install/">Install</a><a href="/licence/">Licence</a><a class="gh" href="https://github.com/arshdeepromy/orahub-open" rel="noopener">GitHub</a></nav></header>
+<main><article class="prose"><h1>OraHub with OraSec</h1>
+<p><a href="https://orasec.oraflows.co.nz/" rel="noopener">OraSec</a> is a free security operations console. It sends security alerts to OraHub as <strong>incidents</strong>, so your team investigates and closes them like any other case.</p>
+<figure class="shot"><a href="/img/incident.webp"><img src="/img/incident.webp" alt="A security incident from OraSec in OraHub with the bot&#x27;s findings and stage Contained" loading="lazy"></a><figcaption>An incident from OraSec. The bot's findings are an internal note; the stage is Contained.</figcaption></figure>
+<h2>What arrives</h2>
+<p>Each incident says what happened, how serious it is, where the alert came from, the device, the network, the user and what was already done. Critical infrastructure alerts (a server or link down) are raised too, and the same incident is told when the alert clears.</p>
+<h2>Private by default</h2>
+<p>Incidents go to the Security queue. Only people who may see the Security group can open them. Customers never see them.</p>
+<h2>No floods</h2>
+<ul><li>One incident per alert source. Repeats are added to the open incident as notes, with a count.</li>
+<li>Too many new incidents in an hour become one "alert flood" incident.</li>
+<li>OraHub never sends anything back to OraSec, so nothing done in OraHub can raise a new alert.</li></ul>
+<h2>From alert to closed</h2>
+<ol><li>A new incident wakes the security bot once. It checks the alert and writes what it found.</li>
+<li>Staff set the <strong>stage</strong>: triage, investigating, contained, closed.</li>
+<li>To close, pick an <strong>outcome</strong>: real incident (handled), false positive, expected activity or duplicate. One-click macros do this.</li></ol>
+<h2>Set up</h2>
+<p>In OraHub, give OraSec its own Connect key and allow it to raise incidents (<code>orahub-connect product incidents --code=SEC --allow=true</code>). In OraSec, add the OraHub connector with the OraHub address and that key.</p>
+<div class="pn"><a href="/orabots/">&larr; With OraBots</a><a href="/install/">Install &rarr;</a></div></article></main>
+<footer><p>OraHub is free and open source (AGPL-3.0). It is built on the open-source Zammad help desk and is not made, endorsed or supported by the Zammad Foundation or Zammad GmbH.</p>
+<p>Every screenshot on this site comes from a test server with invented data: example.com people, made-up invoices and documentation addresses.</p>
+<p>&copy; 2026 OraFlows Limited · <a href="https://github.com/arshdeepromy/orahub-open" rel="noopener">Source code</a> · <a href="https://github.com/arshdeepromy/orahub-open/issues" rel="noopener">Issues</a> · <a href="/licence/">Licence</a> · <a href="/security/">Security</a></p></footer>
+</body></html>

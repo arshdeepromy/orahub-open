@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OraHub with OraBots · OraHub</title>
+<meta name="description" content="AI teammates from OraBots answer OraHub support cases over MCP, with people in charge.">
+<link rel="canonical" href="https://orahub.oraflows.co.nz/orabots/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/site.css">
+<meta property="og:title" content="OraHub with OraBots"><meta property="og:description" content="AI teammates from OraBots answer OraHub support cases over MCP, with people in charge.">
+<meta property="og:image" content="https://orahub.oraflows.co.nz/img/og.jpg"><meta property="og:url" content="https://orahub.oraflows.co.nz/orabots/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+</head><body class="doc">
+<header class="top"><a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><b>Ora<span>Hub</span></b></a>
+<nav><a href="/how-it-works/">How it works</a><a href="/orabots/" class=on>With OraBots</a><a href="/orasec/">With OraSec</a><a href="/install/">Install</a><a href="/licence/">Licence</a><a class="gh" href="https://github.com/arshdeepromy/orahub-open" rel="noopener">GitHub</a></nav></header>
+<main><article class="prose"><h1>OraHub with OraBots</h1>
+<p><a href="https://github.com/arshdeepromy/OraBots" rel="noopener">OraBots</a> gives you AI teammates with their own computer, memory and skills. Together with OraHub they answer support cases.</p>
+<h2>Connect in one step</h2>
+<p>In OraBots, add an MCP connection with only the OraHub address: <code>https://your-hub/mcp</code>. You sign in once with your SSO. OraHub's MCP gateway checks the sign-in and then talks to the help desk with the bot account's own token, which never leaves the OraHub server.</p>
+<h2>A support team of bots</h2>
+<div class="tbl"><table><thead><tr><th>Bot</th><th>Does</th></tr></thead><tbody>
+<tr><td>Support lead</td><td>Reads every new customer message and hands it to the right helper</td></tr>
+<tr><td>Questions helper</td><td>Answers how-to questions</td></tr>
+<tr><td>Technical support</td><td>Works through problems with the customer</td></tr>
+<tr><td>Bug investigator</td><td>Tries the problem on its own computer and writes what it found for the developers</td></tr>
+<tr><td>Feature requests</td><td>Records the request and tells the customer what happens next</td></tr>
+<tr><td>Payments helper</td><td>Checks billing questions and hands refunds to a person</td></tr>
+</tbody></table></div>
+<figure class="shot"><a href="/img/case.webp"><img src="/img/case.webp" alt="A case answered first by a bot and then by a person" loading="lazy"></a><figcaption>The bot answers first. A person confirms the bug and replies when the fix is ready.</figcaption></figure>
+<h2>Woken up, never looping</h2>
+<p>When a customer writes, OraHub calls an OraBots webhook and the support lead starts. Only customer messages wake a bot. Bot and staff replies never do, so bots cannot talk to each other in a loop.</p>
+<h2>People stay in charge</h2>
+<ul><li>Bots see only the queues their account may see. The Security queue is not one of them unless you allow it.</li>
+<li>Internal notes let a bot hand work to staff without the customer seeing it.</li>
+<li>Every reply and change shows who made it in the case history.</li></ul>
+<p>OraBots is also a product: its own <strong>Help &amp; support</strong> sends cases to OraHub through Connect.</p>
+<div class="pn"><a href="/how-it-works/">&larr; How it works</a><a href="/orasec/">With OraSec &rarr;</a></div></article></main>
+<footer><p>OraHub is free and open source (AGPL-3.0). It is built on the open-source Zammad help desk and is not made, endorsed or supported by the Zammad Foundation or Zammad GmbH.</p>
+<p>Every screenshot on this site comes from a test server with invented data: example.com people, made-up invoices and documentation addresses.</p>
+<p>&copy; 2026 OraFlows Limited · <a href="https://github.com/arshdeepromy/orahub-open" rel="noopener">Source code</a> · <a href="https://github.com/arshdeepromy/orahub-open/issues" rel="noopener">Issues</a> · <a href="/licence/">Licence</a> · <a href="/security/">Security</a></p></footer>
+</body></html>

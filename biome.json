@@ -1,0 +1,7 @@
+{
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "files": {
+    "includes": ["connect/**", "packages/**", "*.json", "*.ts", "!**/dist", "!**/*.md"]
+  }
+}

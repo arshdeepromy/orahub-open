@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install OraHub · OraHub</title>
+<meta name="description" content="Install OraHub on your own server with Docker next to the Zammad help desk.">
+<link rel="canonical" href="https://orahub.oraflows.co.nz/install/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/site.css">
+<meta property="og:title" content="Install OraHub"><meta property="og:description" content="Install OraHub on your own server with Docker next to the Zammad help desk.">
+<meta property="og:image" content="https://orahub.oraflows.co.nz/img/og.jpg"><meta property="og:url" content="https://orahub.oraflows.co.nz/install/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+</head><body class="doc">
+<header class="top"><a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><b>Ora<span>Hub</span></b></a>
+<nav><a href="/how-it-works/">How it works</a><a href="/orabots/">With OraBots</a><a href="/orasec/">With OraSec</a><a href="/install/" class=on>Install</a><a href="/licence/">Licence</a><a class="gh" href="https://github.com/arshdeepromy/orahub-open" rel="noopener">GitHub</a></nav></header>
+<main><article class="prose"><h1>Install OraHub</h1>
+<p>You need a Linux server with Docker (Compose v2), 6 GB of memory or more, a domain name, and an OpenID Connect sign-in provider for staff.</p>
+<h2>1. Install Zammad with Docker</h2>
+<pre><code>sudo git clone https://github.com/zammad/zammad-docker-compose.git /opt/zammad
+cd /opt/zammad &amp;&amp; sudo cp .env.dist .env   # pin VERSION</code></pre>
+<h2>2. Add OraHub</h2>
+<pre><code>sudo git clone https://github.com/arshdeepromy/orahub-open.git /opt/zammad/local/orahub
+cd /opt/zammad/local/orahub &amp;&amp; npm ci &amp;&amp; npm run build</code></pre>
+<p>Add the OraHub compose files to <code>COMPOSE_FILE</code> in <code>/opt/zammad/.env</code>. Only the brand proxy is needed; the other parts are optional.</p>
+<h2>3. Settings</h2>
+<p>Each part reads one settings file outside the repository. The shapes, with placeholders, are in <code>deploy/examples/</code>. Never commit them.</p>
+<h2>4. Start and set up</h2>
+<pre><code>cd /opt/zammad &amp;&amp; sudo docker compose up -d
+# then run helpdesk/first-setup.rb and helpdesk/orahub-queues.rb</code></pre>
+<h2>5. Put it online</h2>
+<p>Point your tunnel or load balancer at <code>127.0.0.1:8480</code>. Help desk events stay on the private network.</p>
+<p>The full guide is in <a href="https://github.com/arshdeepromy/orahub-open/blob/main/docs/install.md" rel="noopener">docs/install.md</a>.</p>
+<div class="pn"><a href="/orasec/">&larr; With OraSec</a><a href="/licence/">Licence &rarr;</a></div></article></main>
+<footer><p>OraHub is free and open source (AGPL-3.0). It is built on the open-source Zammad help desk and is not made, endorsed or supported by the Zammad Foundation or Zammad GmbH.</p>
+<p>Every screenshot on this site comes from a test server with invented data: example.com people, made-up invoices and documentation addresses.</p>
+<p>&copy; 2026 OraFlows Limited · <a href="https://github.com/arshdeepromy/orahub-open" rel="noopener">Source code</a> · <a href="https://github.com/arshdeepromy/orahub-open/issues" rel="noopener">Issues</a> · <a href="/licence/">Licence</a> · <a href="/security/">Security</a></p></footer>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How OraHub works · OraHub</title>
+<meta name="description" content="How a support case travels from a product to OraHub and back, and the parts that make it work.">
+<link rel="canonical" href="https://orahub.oraflows.co.nz/how-it-works/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/site.css">
+<meta property="og:title" content="How OraHub works"><meta property="og:description" content="How a support case travels from a product to OraHub and back, and the parts that make it work.">
+<meta property="og:image" content="https://orahub.oraflows.co.nz/img/og.jpg"><meta property="og:url" content="https://orahub.oraflows.co.nz/how-it-works/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+</head><body class="doc">
+<header class="top"><a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><b>Ora<span>Hub</span></b></a>
+<nav><a href="/how-it-works/" class=on>How it works</a><a href="/orabots/">With OraBots</a><a href="/orasec/">With OraSec</a><a href="/install/">Install</a><a href="/licence/">Licence</a><a class="gh" href="https://github.com/arshdeepromy/orahub-open" rel="noopener">GitHub</a></nav></header>
+<main><article class="prose"><h1>How OraHub works</h1>
+<p>Customers never have to find a separate help site. They press <strong>Help &amp; support</strong> inside the product, write what is wrong, and later get the answer in the same place. Behind the scenes every case lands in OraHub.</p>
+<h2 id="case">A case, step by step</h2>
+<ol>
+<li><strong>The customer asks for help</strong> in a product. The product sends the case to OraHub Connect, signed with its own key.</li>
+<li><strong>OraHub files it</strong> in that product's queue. Ora Assistant sets the category.</li>
+<li><strong>Someone works the case</strong>: a person on the web, or an AI agent over MCP. Notes between staff stay internal.</li>
+<li><strong>The customer gets the reply in the product.</strong> Public replies go back to the product, signed.</li>
+<li><strong>"Is it fixed?"</strong> When the case is solved, the customer is asked. "No" opens it again.</li>
+</ol>
+<figure class="shot"><a href="/img/queue.webp"><img src="/img/queue.webp" alt="Support queue with cases from several products" loading="lazy"></a><figcaption>One queue, cases from four products and one security incident</figcaption></figure>
+<figure class="shot"><a href="/img/case.webp"><img src="/img/case.webp" alt="A case with the customer&#x27;s message, a bot reply, an internal note and a staff reply" loading="lazy"></a><figcaption>The customer, the bot and a person on one case. The striped note is internal.</figcaption></figure>
+<h2 id="connect">OraHub Connect</h2>
+<p>A small API that products use. Each product has its own key and can only reach its own queue. Every request is signed (HMAC-SHA256 with a five minute window), so a request cannot be changed or replayed. The same case sent twice is opened once.</p>
+<div class="tbl"><table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>POST /connect/v1/cases</code></td><td>Open a case for a customer</td></tr>
+<tr><td><code>GET /connect/v1/cases/:id</code></td><td>Read the case and its public replies</td></tr>
+<tr><td><code>POST /connect/v1/cases/:id/messages</code></td><td>The customer writes again</td></tr>
+<tr><td><code>POST /connect/v1/cases/:id/confirm</code></td><td>The customer answers "Is it fixed?"</td></tr>
+<tr><td><code>POST /connect/v1/incidents</code></td><td>A monitoring tool raises a security incident (only keys allowed to)</td></tr>
+</tbody></table></div>
+<p>Replies and status changes go back to the product's own webhook, also signed.</p>
+<h2 id="assistant">Ora Assistant</h2>
+<p>The help desk has AI features: case summaries, writing help and sorting new cases. Ora Assistant connects them to the AI model you choose, with a backup model if the first one fails. Keys stay in a settings file on the server.</p>
+<h2 id="sign-in">Sign-in</h2>
+<p>Staff sign in with your own single sign-on (OpenID Connect). People cannot sign themselves up: only people you add can sign in, and two-factor sign-in is required for staff.</p>
+<figure class="shot"><a href="/img/sign-in.webp"><img src="/img/sign-in.webp" alt="OraHub sign-in page" loading="lazy"></a><figcaption>Sign-in page. The licence and source link is at the bottom right.</figcaption></figure>
+<div class="pn"><span></span><a href="/orabots/">With OraBots &rarr;</a></div></article></main>
+<footer><p>OraHub is free and open source (AGPL-3.0). It is built on the open-source Zammad help desk and is not made, endorsed or supported by the Zammad Foundation or Zammad GmbH.</p>
+<p>Every screenshot on this site comes from a test server with invented data: example.com people, made-up invoices and documentation addresses.</p>
+<p>&copy; 2026 OraFlows Limited · <a href="https://github.com/arshdeepromy/orahub-open" rel="noopener">Source code</a> · <a href="https://github.com/arshdeepromy/orahub-open/issues" rel="noopener">Issues</a> · <a href="/licence/">Licence</a> · <a href="/security/">Security</a></p></footer>
+</body></html>

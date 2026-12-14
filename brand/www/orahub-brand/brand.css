@@ -1,0 +1,79 @@
+/* OraHub brand layer: teal green, gold and black. Loaded on every page by the brand proxy. */
+:root, [data-theme="dark"] {
+  --oh-teal: #00A890; --oh-teal-deep: #008B77; --oh-teal-lite: #3FD3BE;
+  --oh-gold: #D8A800; --oh-gold-lite: #F5C11F; --oh-ink: #0B0F12; --oh-ink-2: #12191D;
+  --oh-gradient: linear-gradient(115deg, #00A890 0%, #3FB86E 46%, #D8A800 100%);
+}
+:root {
+  --button-primary-background: #00A890;
+  --button-primary-background-active: #008B77;
+  --text-link: #008B77;
+  --text-nav: #00A890;
+  --highlight: #00A890;
+  --text-muted-highlight: #CFF3EC;
+  --border-highlight: #00A890;
+  --background-highlight: #DDF6F1;
+  --shadow-highlight: #C6EFE7;
+  --backdrop-clue-start: rgba(0, 168, 144, .1);
+  --backdrop-clue-end: rgba(0, 168, 144, .9);
+  --background-tertiary: #12191D;
+  --background-quaternary: #0B0F12;
+  --background-active: #1A2328;
+  --fullscreen-background: #07161D;
+  --menu-background-active: #00A890;
+  --menu-switch-background: #050708;
+}
+[data-theme="dark"] {
+  --button-primary-background: #00A890;
+  --button-primary-background-active: #008B77;
+  --text-link: #3FD3BE;
+  --text-nav: #3FD3BE;
+  --highlight: #3FD3BE;
+  --border-highlight: #00A890;
+  --menu-background-active: #00A890;
+}
+
+/* Nothing from the upstream product's branding */
+.poweredBy, .powered-by, a[href*="zammad.org"], a[href*="zammad.com"] { display: none !important; }
+
+/* Sign-in and other full-screen pages */
+.fullscreen, .getstarted.fullscreen {
+  background-color: #07161D !important;
+  background-image:
+    radial-gradient(60% 50% at 0% 0%, rgba(47, 216, 198, .28), transparent 70%),
+    radial-gradient(55% 45% at 100% 100%, rgba(247, 201, 40, .30), transparent 70%),
+    radial-gradient(80% 70% at 50% 40%, #0E2F3A 0%, #0A1F28 55%, #06141B 100%) !important;
+  min-height: 100vh;
+}
+.fullscreen-body > p:first-child { display: none; }
+.oh-brand { text-align: center; margin: 0 0 22px; }
+.oh-brand .oh-wordmark { font-size: 40px; font-weight: 700; letter-spacing: -.02em; color: #fff; line-height: 1.1; }
+.oh-brand .oh-wordmark span { background: linear-gradient(115deg, #F5C11F, #D8A800); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.oh-brand .oh-tagline { color: #9FC6C2; font-size: 14px; margin-top: 6px; }
+.fullscreen .hero-unit {
+  background: #fff; border-radius: 18px; border: 0; position: relative; overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(63, 211, 190, .25);
+  padding-top: 34px;
+}
+.fullscreen .hero-unit::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--oh-gradient); }
+.fullscreen .hero-unit .company-logo { width: 88px; height: 88px; max-width: 88px; border-radius: 22px; margin: 0 auto 18px; display: block; }
+.fullscreen .btn--primary { background: #00A890; border-radius: 11px; }
+.fullscreen .btn--primary:hover { background: #008B77; }
+.fullscreen .auth-provider--openid-connect {
+  background: linear-gradient(115deg, #00A890, #008B77) !important; color: #fff !important;
+  border-radius: 11px; font-weight: 600; min-height: 48px; width: 100%;
+  box-shadow: inset 0 -3px 0 #D8A800;
+}
+.fullscreen .auth-provider--openid-connect:hover { filter: brightness(1.06); }
+.fullscreen .auth-provider--openid-connect .provider-icon { display: none; }
+.fullscreen .js-footer, .fullscreen .js-footer a, .fullscreen-body > p { color: #9FC6C2; }
+.fullscreen .js-footer a { color: #F5C11F; }
+.oh-password-toggle { display: block; margin: 18px auto 0; background: none; border: 0; color: #6A7F84; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.oh-hidden { display: none !important; }
+.oh-legal { position: fixed; right: 12px; bottom: 8px; font-size: 11px; z-index: 5; }
+.oh-legal a { color: #6A8A8E !important; text-decoration: none; }
+.oh-legal a:hover { color: #9FC6C2 !important; text-decoration: underline; }
+.splash { background: #07161D !important; color: #9FC6C2; }
+.login.fullscreen .fullscreen-body > p { display: none !important; }
+.btn--success, .btn--create { background: #00A890 !important; }
+.btn--success:hover, .btn--create:hover { background: #008B77 !important; }

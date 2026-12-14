@@ -1,0 +1,16 @@
+services:
+  mcp-gateway:
+    image: node:26-alpine
+    restart: ${RESTART:-always}
+    user: "1000:1000"
+    command: ["node", "/app/server.mjs"]
+    environment:
+      MCP_GATEWAY_CONFIG: /run/mcp/config.json
+      PORT: "8080"
+    volumes:
+      - ./local/orahub/mcp-gateway/server.mjs:/app/server.mjs:ro
+      - /etc/orahub/mcp-gateway:/run/mcp:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m

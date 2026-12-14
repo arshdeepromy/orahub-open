@@ -1,0 +1,9 @@
+{
+  "public_base": "https://hub.example.com",
+  "sso_issuer": "https://sso.example.com/application/o/orahub-mcp/",
+  "client_id": "<public OIDC client id for MCP clients>",
+  "allowed_redirect_uris": ["https://bots.example.com/mcp/oauth/callback"],
+  "required_group": "<SSO group allowed to use MCP>",
+  "zammad_upstream": { "host": "zammad-nginx", "port": 8080 },
+  "zammad_token": "<API token of the bot service account in the help desk>"
+}

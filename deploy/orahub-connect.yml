@@ -1,0 +1,14 @@
+# OraHub Connect: products raise and follow cases through it (source: connect/ in this repository; build it with npm run build).
+# Settings: /etc/orahub-connect/connect.json, changed only with the orahub-connect commands (see README).
+services:
+  orahub-connect:
+    image: node:26-alpine
+    restart: ${RESTART:-always}
+    user: "1000:1000"
+    read_only: true
+    command: ["node", "/app/main.js", "--config=/etc/orahub-connect/connect.json"]
+    volumes:
+      - ./local/orahub/connect/dist/main.js:/app/main.js:ro
+      - /etc/orahub-connect:/etc/orahub-connect:ro
+    depends_on:
+      - zammad-nginx
